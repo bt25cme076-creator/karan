@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise for Suman</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff8fb1, #ffc6d9, #ffe4ec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .floating-shape {
+      position: fixed;
+      font-size: 24px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(110vh) scale(0.8);
+      }
+      to {
+        transform: translateY(-20vh) scale(1.2);
+      }
+    }
+
+    .card {
+      width: min(92vw, 520px);
+      min-height: 620px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.14);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      min-height: 560px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      color: #fff;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .title {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .subtitle, .message, .small-text, .status {
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      margin-bottom: 18px;
+      max-width: 390px;
+    }
+
+    .gift-box {
+      font-size: 5rem;
+      margin: 18px 0;
+      animation: giftBounce 1.8s infinite;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.15));
+    }
+
+    @keyframes giftBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #fff;
+      color: #ff4d88;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      transition: all 0.2s ease;
+      margin-top: 12px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+      margin: 20px 0 12px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.9);
+      color: #ff4d88;
+      font-size: 2rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .cell:hover {
+      transform: scale(1.04);
+    }
+
+    .photo-frame {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #ffd8e7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border: 5px solid rgba(255,255,255,0.55);
+      overflow: hidden;
+    }
+
+    .photo-frame span {
+      font-size: 4.2rem;
+    }
+
+    .birthday-name {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      animation: glow 1.4s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { transform: scale(1); text-shadow: 0 0 8px rgba(255,255,255,0.25); }
+      to { transform: scale(1.05); text-shadow: 0 0 18px rgba(255,255,255,0.8); }
+    }
+
+    .typewriter {
+      min-height: 88px;
+      max-width: 390px;
+      font-size: 1.02rem;
+      margin: 0 auto 12px;
+    }
+
+    .emoji-row {
+      font-size: 1.8rem;
+      margin: 12px 0;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .bottom-note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 18px;
+      opacity: 0.9;
+      animation: confettiFall linear forwards;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(120vh) rotate(720deg);
+        opacity: 1;
+      }
+    }
+
+    .music-note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.95);
+    }
+  </style>
+</head>
+<body>
+  <div id="floatContainer"></div>
+
+  <div class="card">
+    <section id="introScreen" class="screen active">
+      <h1 class="title">A Special Surprise 🎁</h1>
+      <p class="subtitle">Someone made this little website with love and effort just for Suman's birthday.</p>
+      <div class="gift-box">🎀</div>
+      <p class="small-text">First win the mini game to unlock the birthday surprise.</p>
+      <button class="btn" onclick="showScreen('gameScreen')">Start Surprise</button>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <h2 class="title">Tic-Tac-Toe Challenge 🎮</h2>
+      <p class="subtitle">Beat the computer to reveal the birthday wish.</p>
+      <div class="board" id="board"></div>
+      <div class="status" id="status">Your turn: X</div>
+      <button class="btn secondary" onclick="resetGame()">Restart Game</button>
+    </section>
+
+    <section id="wishScreen" class="screen">
+      <div class="photo-frame">
+        <span>🎂</span>
+      </div>
+      <h1 class="birthday-name">Happy Birthday Suman 💖</h1>
+      <div class="emoji-row">✨🎉🎈🥳🎁✨</div>
+      <p id="typewriterText" class="typewriter"></p>
+      <p class="music-note">🎵 Tap below if music does not start automatically.</p>
+      <button class="btn" onclick="playMusicManually()">Play Music</button>
+      <button class="btn secondary" onclick="showScreen('finalScreen')">Next Surprise</button>
+    </section>
+
+    <section id="finalScreen" class="screen">
+      <h1 class="title">For Suman 🌸</h1>
+      <div class="emoji-row">💐💖🌷✨</div>
+      <p class="message">
+        May your day be full of smiles, laughter, beautiful memories, and everything that makes you truly happy.<br><br>
+        Keep shining, keep smiling, and keep being amazing.<br><br>
+        <strong>Once again, Happy Birthday Suman! 🎂</strong>
+      </p>
+      <p class="bottom-note">Made specially for your birthday 💝</p>
+      <button class="btn" onclick="restartAll()">Replay Surprise</button>
+    </section>
+  </div>
+
+  <audio id="birthdayMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const screens = document.querySelectorAll('.screen');
+    const boardEl = document.getElementById('board');
+    const statusEl = document.getElementById('status');
+    const music = document.getElementById('birthdayMusic');
+    const typewriterText = document.getElementById('typewriterText');
+    const floatContainer = document.getElementById('floatContainer');
+
+    let board = ['', '', '', '', '', '', '', '', ''];
+    let currentPlayer = 'X';
+    let gameActive = true;
+    const winPatterns = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+
+    const birthdayMessage = "Wishing you endless happiness, sweet moments, success in everything you do, and a birthday as beautiful and special as your smile.";
+
+    function showScreen(screenId) {
+      screens.forEach(screen => screen.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      if (screenId === 'wishScreen') {
+        startWishEffects();
+      }
+      if (screenId === 'gameScreen') {
+        resetGame();
+      }
+    }
+
+    function renderBoard() {
+      boardEl.innerHTML = '';
+      board.forEach((value, index) => {
+        const cell = document.createElement('button');
+        cell.className = 'cell';
+        cell.textContent = value;
+        cell.addEventListener('click', () => handleMove(index));
+        boardEl.appendChild(cell);
+      });
+    }
+
+    function handleMove(index) {
+      if (!gameActive || board[index] !== '' || currentPlayer !== 'X') return;
+
+      board[index] = 'X';
+      renderBoard();
+
+      if (checkWinner('X')) {
+        statusEl.textContent = 'You won! Birthday surprise unlocked 🎉';
+        gameActive = false;
+        setTimeout(() => showScreen('wishScreen'), 900);
+        return;
+      }
+
+      if (isDraw()) {
+        statusEl.textContent = 'It is a draw. Try again!';
+        gameActive = false;
+        return;
+      }
+
+      currentPlayer = 'O';
+      statusEl.textContent = 'Computer is thinking...';
+      setTimeout(computerMove, 500);
+    }
+
+    function computerMove() {
+      if (!gameActive) return;
+      const empty = board.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+      if (!empty.length) return;
+
+      const move = empty[Math.floor(Math.random() * empty.length)];
+      board[move] = 'O';
+      renderBoard();
+
+      if (checkWinner('O')) {
+        statusEl.textContent = 'Computer won. Restart and try again!';
+        gameActive = false;
+        return;
+      }
+
+      if (isDraw()) {
+        statusEl.textContent = 'It is a draw. Try again!';
+        gameActive = false;
+        return;
+      }
+
+      currentPlayer = 'X';
+      statusEl.textContent = 'Your turn: X';
+    }
+
+    function checkWinner(player) {
+      return winPatterns.some(pattern => pattern.every(index => board[index] === player));
+    }
+
+    function isDraw() {
+      return board.every(cell => cell !== '');
+    }
+
+    function resetGame() {
+      board = ['', '', '', '', '', '', '', '', ''];
+      currentPlayer = 'X';
+      gameActive = true;
+      statusEl.textContent = 'Your turn: X';
+      renderBoard();
+    }
+
+    function typeWriter(text, element, speed = 38) {
+      element.textContent = '';
+      let i = 0;
+      const timer = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+      }, speed);
+    }
+
+    function launchConfetti(count = 55) {
+      for (let i = 0; i < count; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.background = `hsl(${Math.random() * 360}, 100%, 65%)`;
+        conf.style.animationDuration = (Math.random() * 2 + 2.8) + 's';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 5200);
+      }
+    }
+
+    function startWishEffects() {
+      launchConfetti();
+      typeWriter(birthdayMessage, typewriterText);
+      music.play().catch(() => {});
+    }
+
+    function playMusicManually() {
+      music.play();
+    }
+
+    function restartAll() {
+      music.pause();
+      music.currentTime = 0;
+      showScreen('introScreen');
+      resetGame();
+    }
+
+    function createFloatingShapes() {
+      const symbols = ['💖','✨','🎈','🌸','💝'];
+      for (let i = 0; i < 18; i++) {
+        const item = document.createElement('div');
+        item.className = 'floating-shape';
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        item.style.animationDelay = (Math.random() * 8) + 's';
+        item.style.fontSize = (Math.random() * 16 + 18) + 'px';
+        floatContainer.appendChild(item);
+      }
+    }
+
+    createFloatingShapes();
+    renderBoard();
+  </script>
+</body>
+</html>
